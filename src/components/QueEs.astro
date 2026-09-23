@@ -134,14 +134,19 @@ const queEs = textos(Astro.url).queEs;
       grid-template-columns: 1.15fr 1fr;
       gap: 3.5rem;
     }
-    /* Sube el recuadro del reto para que su primer renglón ("El reto")
-       quede a la altura del texto de al lado, en vez de arrancar más abajo. */
+    /* Sube el recuadro del reto para que su borde superior quede alineado con
+       el inicio de la intro, y no flotando en el hueco (se veía descuadrado).
+       La intro se angosta abajo para que no se encimen. */
     .que__reto {
-      margin-top: -3.25rem;
+      margin-top: -9.5rem;
     }
     .que__puntos {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 2rem;
+    }
+    /* La intro no debe llegar hasta la columna del reto (que ahora sube). */
+    :global(#que-es .seccion__entradilla) {
+      max-width: 34rem;
     }
   }
 </style>
